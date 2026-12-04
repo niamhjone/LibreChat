@@ -57,9 +57,17 @@ RUN \
 COPY --chown=node:node . .
 
 ARG VITE_MCP_SANDBOX_URL=
+# FORK: Novus by Pendo build tracking; see FORK.md. The context has no .git, so the build ID is
+# created from the commit Railway passes in. Railway only supplies it when it is declared here.
+ARG RAILWAY_GIT_COMMIT_SHA=
 RUN \
+    # FORK: drop any build ID copied in with the context, then create one for this fresh build.
+    rm -rf client/.pendo-build client/src/lib/pendo/build.js && \
+    if [ -n "$RAILWAY_GIT_COMMIT_SHA" ]; then npm run build:pendo-create --prefix client; fi && \
     # React client build with configurable memory
     NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}" npm run frontend && \
+    # FORK: register the retained manifest. A failed registration warns and doesn't fail the build.
+    if [ -f client/.pendo-build/manifest.json ]; then npm run build:pendo-register --prefix client; fi && \
     npm prune --production && \
     npm cache clean --force
 

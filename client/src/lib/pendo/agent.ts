@@ -21,6 +21,8 @@ type PendoUrlTransform = {
 };
 
 type PendoInitializeOptions = PendoIdentity & {
+  /** The artifact ID from `pendo build create`, bundled into this build's entry. */
+  buildId?: string;
   location?: { transforms: PendoUrlTransform[] };
 };
 
@@ -62,12 +64,14 @@ export function credentialParams(_search: string, url: URL): string[] {
 /**
  * Starts the agent with an anonymous visitor, which it resolves to the returning visitor when it
  * has one stored. Call once per page load, before the app renders: later calls are ignored.
+ * `buildId` ties the page's events to the build that served it; a build without one omits it.
  */
-export function initializePendo(): void {
+export function initializePendo(buildId?: string): void {
   if (!window.pendo) {
     return;
   }
   window.pendo.initialize({
+    ...(buildId ? { buildId } : {}),
     visitor: { id: '' },
     location: { transforms: [{ attr: 'search', action: 'ExcludeKeys', data: credentialParams }] },
   });

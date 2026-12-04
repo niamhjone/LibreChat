@@ -1,0 +1,5 @@
+# FORK: Novus by Pendo build tracking; see FORK.md. `pendo build create` writes both on every
+# fresh build. The manifest is private (never publish or commit it), and ignoring both keeps the
+# next build's source snapshot clean.
+.pendo-build/
+src/lib/pendo/build.js
