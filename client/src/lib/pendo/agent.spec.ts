@@ -58,6 +58,19 @@ describe('agent calls', () => {
     });
   });
 
+  it('passes the build ID to initialize', () => {
+    const initialize = jest.fn();
+    window.pendo = { initialize, identify: jest.fn() };
+
+    initializePendo('build-1');
+
+    expect(initialize).toHaveBeenCalledWith({
+      buildId: 'build-1',
+      visitor: { id: '' },
+      location: { transforms: [{ attr: 'search', action: 'ExcludeKeys', data: credentialParams }] },
+    });
+  });
+
   it('passes the identity through to identify', () => {
     const identify = jest.fn();
     window.pendo = { initialize: jest.fn(), identify };
