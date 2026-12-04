@@ -1,4 +1,5 @@
 const { nanoid } = require('nanoid');
+const { setContext } = require('pendo-server-sdk');
 const { logger } = require('@librechat/data-schemas');
 const { Callback, formatAgentMessages } = require('@librechat/agents');
 const {
@@ -1165,13 +1166,24 @@ const executeOpenAIChatCompletion = async (envelope, { req, res }) => {
       };
 
       await completeOpenAIToolCalls(toolCallStream, async () => {
-        await run.processStream({ messages: formattedMessages }, config, {
-          callbacks: {
-            [Callback.TOOL_ERROR]: (graph, error, toolId) => {
-              logger.error(`[OpenAI API] Tool Error "${toolId}"`, getSafeErrorMetadata(error));
-            },
+        // FORK: Pendo Agent Analytics. Runs the turn in its own context with this agent's id.
+        await setContext(
+          {
+            agentId: '9R9dNXNDYfA3GmQNVjLLM0bwvAY',
+            visitorId: req.user?.id, // TODO: map to the visitor id your Pendo web snippet uses
+            accountId: req.user?.tenantId, // TODO: map to the Pendo account id
+            // TODO: requests without `conversation_id` carry no conversation id to record.
+            conversationId: request.conversation_id,
           },
-        });
+          async () =>
+            await run.processStream({ messages: formattedMessages }, config, {
+              callbacks: {
+                [Callback.TOOL_ERROR]: (graph, error, toolId) => {
+                  logger.error(`[OpenAI API] Tool Error "${toolId}"`, getSafeErrorMetadata(error));
+                },
+              },
+            }),
+        );
 
         // Record token usage against balance
         const balanceConfig = getBalanceConfig(appConfig);
