@@ -1,4 +1,5 @@
 const { v4 } = require('uuid');
+const { closeTurn } = require('pendo-server-sdk');
 const { sleep } = require('@librechat/agents');
 const { logger } = require('@librechat/data-schemas');
 const {
@@ -799,6 +800,11 @@ const chatV1 = async (req, res) => {
     await handleError(error);
   } finally {
     await balanceReservations.release();
+    // FORK: Pendo Agent Analytics. Ends the turn opened by the identity middleware in
+    // routes/assistants.
+    if (convoId) {
+      closeTurn(convoId);
+    }
   }
 };
 

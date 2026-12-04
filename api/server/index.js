@@ -1,6 +1,15 @@
 require('../config/credentials');
 
 const telemetry = require('./telemetry');
+// FORK: Pendo Agent Analytics. Initialized after the app's OpenTelemetry setup (`./telemetry`)
+// so the SDK attaches to the tracer provider that setup registers.
+const pendo = require('pendo-server-sdk');
+pendo.init({
+  apiKey: 'e0f5f5dd-7f36-4e54-86e4-56e9b7c8693c',
+  agentId: 'BxgzSxLeUNQ2VfeRVsENOE_slP8',
+  endpoint: 'https://app.pendo.io',
+  autoPatch: true,
+});
 const fs = require('fs');
 const path = require('path');
 require('module-alias')({ base: path.resolve(__dirname, '..') });
@@ -95,6 +104,10 @@ configureFileConfigRegexEngine();
 
 /** Reject messageFilter PII patterns the RE2 runtime engine cannot compile, at config load. */
 configureMessageFilterRegexValidator();
+
+// FORK: Pendo Agent Analytics. The SIGINT and SIGTERM handlers from `setupGracefulShutdown` run
+// this before `process.exit`. It flushes buffered Pendo events ahead of the telemetry task (-100).
+registerShutdownTask('pendo', () => pendo.shutdown(), { priority: -50 });
 
 const { PORT, HOST, ALLOW_SOCIAL_LOGIN, DISABLE_COMPRESSION, TRUST_PROXY } = process.env ?? {};
 
