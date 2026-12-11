@@ -241,7 +241,7 @@ export default function UploadSkillDialog({ isOpen, setIsOpen }: UploadSkillDial
           </h2>
 
           <div className="flex flex-col gap-3">
-            <button
+            <button data-novus-id="global-drop-skill-file"
               type="button"
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => {

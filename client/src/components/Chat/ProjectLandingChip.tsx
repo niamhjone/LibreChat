@@ -79,7 +79,7 @@ export default function ProjectLandingChip({ project }: { project: TChatProject 
       <TooltipAnchor
         description={localize('com_ui_remove_from_project')}
         render={
-          <button
+          <button data-novus-id="chat-remove-project-from-new-chat"
             type="button"
             aria-label={localize('com_ui_remove_from_project')}
             onClick={() => applyProject(null)}

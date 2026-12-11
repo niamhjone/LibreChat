@@ -337,7 +337,7 @@ function Fork({
       <Ariakit.PopoverAnchor
         store={popoverStore}
         render={
-          <Button
+          <Button data-novus-id="chat-fork-conversation"
             variant="ghost"
             size="icon"
             className={buttonStyle}

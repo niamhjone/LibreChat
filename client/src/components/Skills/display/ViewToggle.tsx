@@ -44,7 +44,7 @@ export default function ViewToggle({ viewMode, setViewMode }: ViewToggleProps) {
         )}
       />
       {MODES.map(({ mode, Icon, labelKey }) => (
-        <button
+        <button data-novus-id="skill-detail-switch-skill-view-mode"
           key={mode}
           type="button"
           onClick={() => setViewMode(mode)}

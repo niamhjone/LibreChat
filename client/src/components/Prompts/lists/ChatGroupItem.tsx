@@ -259,7 +259,7 @@ function ChatGroupItem({
           className="w-11/12 max-w-md"
           main={<Label>{localize('com_ui_prompt_delete_confirm', { 0: group.name })}</Label>}
           selection={
-            <Button onClick={handleDelete} variant="destructive" disabled={deleteGroup.isLoading}>
+            <Button data-novus-id="global-confirm-prompt-deletion-from-panel" onClick={handleDelete} variant="destructive" disabled={deleteGroup.isLoading}>
               {deleteGroup.isLoading ? <Spinner /> : localize('com_ui_delete')}
             </Button>
           }

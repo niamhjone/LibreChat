@@ -54,7 +54,7 @@ function ResetPassword() {
         >
           <div className="flex flex-col space-y-4">
             <p>{localize('com_auth_login_with_new_password')}</p>
-            <Button
+            <Button data-novus-id="reset-password-continue-to-sign-in-after-reset"
               onClick={() => navigate('/login')}
               aria-label={localize('com_auth_sign_in')}
               variant="submit"
@@ -155,7 +155,7 @@ function ResetPassword() {
         )}
       </div>
       <div className="mt-6">
-        <Button
+        <Button data-novus-id="reset-password-submit-new-password"
           type="submit"
           aria-label={localize('com_auth_submit_registration')}
           disabled={!!errors.password || !!errors.confirm_password || isSubmitting}

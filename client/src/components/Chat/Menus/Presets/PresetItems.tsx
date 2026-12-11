@@ -206,7 +206,7 @@ const PresetItems: FC<{
             </p>
           </div>
           {onSaveAsPreset && (
-            <Button variant="default" size="sm" type="button" onClick={onSaveAsPreset}>
+            <Button data-novus-id="chat-save-current-settings-as-preset" variant="default" size="sm" type="button" onClick={onSaveAsPreset}>
               {localize('com_endpoint_save_as_preset')}
             </Button>
           )}
@@ -266,7 +266,7 @@ const PresetItems: FC<{
                               : localize('com_ui_pin')
                           }
                           render={
-                            <Button
+                            <Button data-novus-id="chat-set-default-preset"
                               variant="ghost"
                               className={cn(
                                 'rounded-theme-control-round text-text-tertiary hover:text-text-primary focus:text-text-primary m-0 h-full bg-transparent p-2',
@@ -290,7 +290,7 @@ const PresetItems: FC<{
                           description={localize('com_ui_edit')}
                           aria-label={localize('com_ui_edit')}
                           render={
-                            <Button
+                            <Button data-novus-id="chat-edit-a-preset"
                               variant="ghost"
                               className="rounded-theme-control-round text-text-tertiary hover:text-text-primary focus:text-text-primary m-0 h-full p-2 sm:pointer-events-none sm:opacity-0 sm:transition-opacity sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:focus:pointer-events-auto sm:focus:opacity-100"
                               onClick={(e) => {
@@ -307,7 +307,7 @@ const PresetItems: FC<{
                           description={localize('com_ui_delete')}
                           aria-label={localize('com_ui_delete')}
                           render={
-                            <Button
+                            <Button data-novus-id="chat-delete-a-preset"
                               variant="ghost"
                               className="rounded-theme-control-round text-text-tertiary hover:text-text-primary focus:text-text-primary m-0 h-full p-2 sm:pointer-events-none sm:opacity-0 sm:transition-opacity sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:focus:pointer-events-auto sm:focus:opacity-100"
                               onClick={(e) => {

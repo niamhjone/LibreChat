@@ -51,7 +51,7 @@ const SettingsButton = ({
   };
 
   return (
-    <button
+    <button data-novus-id="chat-open-endpoint-key-settings"
       type="button"
       id={`endpoint-${endpoint.value}-settings`}
       onClick={handleClick}
@@ -300,7 +300,7 @@ export function EndpointItem({ endpoint, endpointIndex }: EndpointItemProps) {
         key={`endpoint-${endpoint.value}-item`}
         searchValue={searchValue}
         onSearch={(value) => setEndpointSearchValue(endpoint.value, value)}
-        combobox={<input placeholder=" " />}
+        combobox={<input data-novus-id="chat-search-within-an-endpoint" placeholder=" " />}
         comboboxLabel={placeholder}
         onClick={() => handleSelectEndpoint(endpoint)}
         label={

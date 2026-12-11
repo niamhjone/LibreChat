@@ -11,7 +11,7 @@ const VersionButton = ({ setActivePanel }: VersionButtonProps) => {
   const localize = useLocalize();
 
   return (
-    <Button
+    <Button data-novus-id="global-open-agent-version-history"
       variant="subtle"
       shape="theme"
       onClick={() => setActivePanel(Panel.version)}

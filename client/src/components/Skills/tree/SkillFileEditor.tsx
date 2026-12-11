@@ -87,7 +87,7 @@ export default function SkillFileEditor({ skillId, nodeId, fileName }: SkillFile
             aria-hidden="true"
           />
         </div>
-        <Button
+        <Button data-novus-id="skill-detail-save-skill-file"
           type="button"
           variant={isDirty ? 'submit' : 'outline'}
           size="sm"
@@ -101,7 +101,7 @@ export default function SkillFileEditor({ skillId, nodeId, fileName }: SkillFile
         </Button>
       </div>
       <div className="relative flex-1 overflow-hidden">
-        <Textarea
+        <Textarea data-novus-id="skill-detail-edit-skill-file-text"
           ref={textareaRef}
           value={displayContent}
           onChange={handleChange}

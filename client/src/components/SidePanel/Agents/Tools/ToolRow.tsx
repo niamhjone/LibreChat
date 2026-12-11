@@ -78,7 +78,7 @@ function ToolRowImpl({ item, onInfo, onRemove }: Props) {
           'no-touch:opacity-0 group-focus-within:opacity-100 group-hover:opacity-100',
         )}
       >
-        <Button
+        <Button data-novus-id="global-view-agent-tool-info"
           variant="ghost"
           size="icon-xs"
           onClick={() => onInfo(item)}
@@ -92,7 +92,7 @@ function ToolRowImpl({ item, onInfo, onRemove }: Props) {
         >
           <DetailIcon className="size-3.5" aria-hidden="true" />
         </Button>
-        <Button
+        <Button data-novus-id="global-remove-tool-from-agent"
           variant="ghost"
           size="icon-xs"
           onClick={() => onRemove(item)}

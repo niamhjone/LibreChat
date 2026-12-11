@@ -100,7 +100,7 @@ const PromptName: React.FC<Props> = ({ name, isLoading = false, isError = false,
   }, []);
 
   const displayButton = (
-    <button
+    <button data-novus-id="prompt-detail-rename-prompt"
       type="button"
       onClick={() => {
         if (!isLoading && saveStatus !== 'saving') {

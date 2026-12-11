@@ -56,7 +56,7 @@ const Command = ({
       <div className="text-text-secondary relative flex h-10 items-center gap-1 pr-2 pl-4 text-sm">
         <SquareSlash className="icon-sm shrink-0" aria-hidden="true" />
         <div className="relative min-w-0 flex-1">
-          <Input
+          <Input data-novus-id="prompt-detail-edit-prompt-command"
             type="text"
             id={commandId}
             tabIndex={tabIndex}

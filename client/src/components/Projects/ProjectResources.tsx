@@ -582,7 +582,7 @@ export default function ProjectResources({ project }: ProjectResourcesProps) {
                 >
                   {statusLabel(localize, file.availability)}
                 </span>
-                <Button
+                <Button data-novus-id="project-workspace-remove-project-file"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -669,7 +669,7 @@ export default function ProjectResources({ project }: ProjectResourcesProps) {
               </Alert>
             )}
             {!isFilesLoading && !isFilesError && hasNextPage && (
-              <Button
+              <Button data-novus-id="project-workspace-load-more-project-files"
                 type="button"
                 variant="outline"
                 className="mt-3 w-full"

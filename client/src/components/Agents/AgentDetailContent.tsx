@@ -410,7 +410,7 @@ const AgentDetailContent: React.FC<AgentDetailContentProps> = ({
                 onBlurCapture={handleActionBlurCapture}
               >
                 <div className="flex items-center gap-2">
-                  <Button
+                  <Button data-novus-id="agent-marketplace-favorite-agent-from-details"
                     variant="outline"
                     aria-label={favoriteLabel}
                     aria-pressed={isFavorite}
@@ -433,7 +433,7 @@ const AgentDetailContent: React.FC<AgentDetailContentProps> = ({
                   <CopyLink url={shareUrl} disabled={actionsDisabled} />
                   <ResetApprovals agentId={agent.id} disabled={actionsDisabled} />
                 </div>
-                <Button
+                <Button data-novus-id="agent-marketplace-start-chat-with-agent"
                   className="w-full sm:w-auto"
                   aria-disabled={actionsDisabled || undefined}
                   onClick={() => {

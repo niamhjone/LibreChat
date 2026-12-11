@@ -35,7 +35,7 @@ export default function AdvancedPanel() {
   return (
     <div className="mb-1 flex w-full flex-col gap-4 text-sm">
       <header className="grid grid-cols-[auto_1fr_auto] items-center gap-2 pt-1">
-        <Button
+        <Button data-novus-id="global-go-back-from-advanced-settings"
           variant="ghost"
           size="icon"
           onClick={() => setActivePanel(Panel.builder)}

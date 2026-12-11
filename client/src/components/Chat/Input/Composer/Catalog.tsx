@@ -181,7 +181,7 @@ export function CatalogContent({
         <div className="-mr-5 -ml-1 min-h-0 flex-1 overflow-y-auto pr-5 pl-1">
           <div className="bg-surface-dialog sticky top-0 z-10 flex flex-wrap items-center gap-2 pt-1 pb-3">
             <div className="min-w-0 flex-1">
-              <Input
+              <Input data-novus-id="chat-search-the-composer-catalog"
                 type="search"
                 value={search}
                 onChange={(event) => onSearchChange(event.target.value)}

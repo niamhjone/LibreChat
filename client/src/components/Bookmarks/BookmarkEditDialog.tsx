@@ -111,7 +111,7 @@ const BookmarkEditDialog = ({
           />
         }
         buttons={
-          <Button
+          <Button data-novus-id="global-save-bookmark"
             variant="submit"
             type="submit"
             disabled={mutation.isLoading}

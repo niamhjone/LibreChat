@@ -67,7 +67,7 @@ function AuthLayout({
         <div className="mx-auto sm:max-w-sm">
           <ErrorMessage>
             {localize('com_auth_error_invalid_reset_token')}{' '}
-            <a
+            <a data-novus-id="global-retry-from-invalid-reset-token-notice"
               className="text-accent-primary font-semibold hover:underline"
               href="/forgot-password"
             >

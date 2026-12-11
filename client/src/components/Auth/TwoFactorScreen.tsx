@@ -155,7 +155,7 @@ const TwoFactorScreen: React.FC = React.memo(() => {
         </div>
         <div className="mt-4 flex justify-center">
           {!useBackup ? (
-            <Button
+            <Button data-novus-id="two-factor-verification-use-a-backup-code-instead"
               type="button"
               variant="link"
               onClick={toggleBackupOn}
@@ -164,7 +164,7 @@ const TwoFactorScreen: React.FC = React.memo(() => {
               {localize('com_ui_use_backup_code')}
             </Button>
           ) : (
-            <Button
+            <Button data-novus-id="two-factor-verification-use-authenticator-app-instead"
               type="button"
               variant="link"
               onClick={toggleBackupOff}

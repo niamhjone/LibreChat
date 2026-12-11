@@ -292,7 +292,7 @@ function AskUserQuestionSingle({
       />
 
       <div className="flex items-center gap-3">
-        <Button size="sm" variant="outline" disabled={locked} onClick={handleSkip}>
+        <Button data-novus-id="chat-skip-agent-question" size="sm" variant="outline" disabled={locked} onClick={handleSkip}>
           {localize('com_ui_skip')}
         </Button>
         {(status === 'expired' || status === 'error') && (
@@ -301,7 +301,7 @@ function AskUserQuestionSingle({
             {localize(status === 'expired' ? 'com_ui_approval_expired' : 'com_ui_approval_error')}
           </span>
         )}
-        <Button
+        <Button data-novus-id="chat-submit-agent-question-answer"
           size="sm"
           variant="submit"
           className="ml-auto"

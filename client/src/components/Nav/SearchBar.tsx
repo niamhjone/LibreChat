@@ -187,7 +187,7 @@ const SearchBar = forwardRef((props: SearchBarProps, ref: React.Ref<HTMLDivEleme
         dir="auto"
       />
       {showClearIcon ? (
-        <button
+        <button data-novus-id="global-clear-chat-search"
           type="button"
           aria-label={localize('com_ui_clear_search')}
           className={cn(

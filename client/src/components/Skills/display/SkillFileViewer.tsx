@@ -79,7 +79,7 @@ function SkillFileViewer({ skillId, relativePath, skill }: SkillFileViewerProps)
     <div className="flex h-full flex-col">
       {/* Header — fixed h-10 prevents layout shift when toggle appears/disappears */}
       <div className="border-border-medium flex h-10 items-center gap-2 border-b px-4">
-        <button
+        <button data-novus-id="skill-detail-back-to-skill-from-file"
           type="button"
           onClick={() => navigate(`/skills/${skillId}`)}
           className="text-text-secondary hover:bg-surface-hover hover:text-text-primary rounded-md p-1 transition-colors"
@@ -98,7 +98,7 @@ function SkillFileViewer({ skillId, relativePath, skill }: SkillFileViewerProps)
             <TooltipAnchor
               description={localize('com_ui_edit')}
               render={
-                <button
+                <button data-novus-id="skill-detail-edit-skill-file"
                   type="button"
                   onClick={() => {
                     if (isSkillMd) {
@@ -120,7 +120,7 @@ function SkillFileViewer({ skillId, relativePath, skill }: SkillFileViewerProps)
             <TooltipAnchor
               description={isCopied ? localize('com_ui_copied') : localize('com_ui_copy')}
               render={
-                <button
+                <button data-novus-id="skill-detail-copy-skill-file"
                   type="button"
                   onClick={handleCopy}
                   className="text-text-secondary hover:bg-surface-hover hover:text-text-primary rounded-md p-1 transition-colors"
@@ -186,7 +186,7 @@ function SkillFileViewer({ skillId, relativePath, skill }: SkillFileViewerProps)
                   <div className="text-text-secondary flex flex-col items-center justify-center gap-2 py-12">
                     <FileQuestion className="size-8" />
                     <p className="text-sm">{localize('com_ui_skill_file_binary')}</p>
-                    <a
+                    <a data-novus-id="skill-detail-download-skill-file"
                       href={rawUrl}
                       download
                       className="text-text-primary text-sm underline hover:no-underline"
@@ -235,7 +235,7 @@ function SkillFileViewer({ skillId, relativePath, skill }: SkillFileViewerProps)
                   <div className="text-text-secondary flex flex-col items-center justify-center gap-2 py-12">
                     <FileText className="size-8" />
                     <p className="text-sm">{localize('com_ui_skill_file_download')}</p>
-                    <a
+                    <a data-novus-id="skill-detail-download-skill-file"
                       href={rawUrl}
                       download
                       className="text-text-primary text-sm underline hover:no-underline"

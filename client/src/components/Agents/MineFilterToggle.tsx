@@ -14,7 +14,7 @@ const MineFilterToggle: React.FC<MineFilterToggleProps> = ({ checked, onCheckedC
     <TooltipAnchor
       description={localize('com_agents_filter_mine')}
       render={
-        <Button
+        <Button data-novus-id="agent-marketplace-toggle-my-agents-filter"
           variant="outline-toggle"
           aria-label={localize('com_agents_my_agents')}
           size="compact"

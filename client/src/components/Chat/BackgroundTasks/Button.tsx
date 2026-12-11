@@ -137,7 +137,7 @@ function BackgroundTasksButton({
           <Ariakit.PopoverHeading className="flex-1 text-sm font-semibold">
             {title}
           </Ariakit.PopoverHeading>
-          <button
+          <button data-novus-id="chat-expand-background-tasks"
             type="button"
             aria-label={localize(wide ? 'com_ui_collapse' : 'com_ui_expand')}
             aria-pressed={wide}
@@ -163,7 +163,7 @@ function BackgroundTasksButton({
           {view.loadFailed && (
             <div role="alert" className="text-status-error text-sm">
               <p>{localize('com_ui_background_tasks_load_failed')}</p>
-              <button
+              <button data-novus-id="chat-retry-background-tasks"
                 type="button"
                 className="text-text-primary focus-visible:ring-ring-primary rounded px-2 py-1 underline focus-visible:ring-2"
                 onClick={() => void view.retry()}

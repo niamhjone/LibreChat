@@ -550,7 +550,7 @@ export default function Artifacts() {
                   renderer has no such client and offers its own retry, so the
                   action would spin over an unchanged diagram. */}
               {displayedTab === 'preview' && !isMermaidArtifact && (
-                <Button
+                <Button data-novus-id="chat-refresh-artifact-preview"
                   size="icon"
                   variant="ghost"
                   className="h-9 w-9"
@@ -569,7 +569,7 @@ export default function Artifacts() {
                 </Button>
               )}
               {(displayedTab === 'preview' || isFullscreen) && fullscreenEnabled && (
-                <Button
+                <Button data-novus-id="chat-toggle-artifact-fullscreen"
                   size="icon"
                   variant="ghost"
                   className="h-9 w-9"
@@ -623,7 +623,7 @@ export default function Artifacts() {
                   not take away the only way back, so an undocked pane always
                   keeps the control that docks it. */}
               {!isMobile && (canUndock || isUndocked) && (
-                <Button
+                <Button data-novus-id="chat-undock-artifact"
                   ref={undockButtonRef}
                   size="icon"
                   variant="ghost"
@@ -640,7 +640,7 @@ export default function Artifacts() {
                   )}
                 </Button>
               )}
-              <Button
+              <Button data-novus-id="chat-close-artifact-panel"
                 size="icon"
                 variant="ghost"
                 className="h-9 w-9"

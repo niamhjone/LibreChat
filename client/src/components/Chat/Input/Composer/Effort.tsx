@@ -465,7 +465,7 @@ function Effort({ setting, conversation, value, onChange }: EffortProps) {
              destructured here where `left`/`right` are visibly the only keys. */
           const { left, right } = hitArea(index);
           return (
-            <button
+            <button data-novus-id="chat-set-reasoning-effort"
               key={value}
               type="button"
               role="radio"
@@ -526,7 +526,7 @@ function Effort({ setting, conversation, value, onChange }: EffortProps) {
             {/* Always present so the separate mode reads as something the user
                 can turn on and off rather than as a one-way escape hatch. */}
             {ungradedValue != null && (
-              <button
+              <button data-novus-id="chat-toggle-default-reasoning-effort"
                 type="button"
                 aria-pressed={isUngraded}
                 onClick={() => select(isUngraded ? levels[restoreIndex] : ungradedValue)}

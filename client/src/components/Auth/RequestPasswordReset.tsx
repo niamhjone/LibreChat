@@ -64,7 +64,7 @@ function RequestPasswordReset() {
           setBodyText(
             <span>
               {localize('com_auth_click')}{' '}
-              <a className="text-accent-primary hover:underline" href={data.link}>
+              <a data-novus-id="forgot-password-open-reset-link-shown-on-screen" className="text-accent-primary hover:underline" href={data.link}>
                 {localize('com_auth_here')}
               </a>{' '}
               {localize('com_auth_to_reset_your_password')}
@@ -134,7 +134,7 @@ function RequestPasswordReset() {
         )}
       </div>
       <div className="space-y-4">
-        <Button
+        <Button data-novus-id="forgot-password-request-password-reset-link"
           aria-label="Continue with password reset"
           type="submit"
           disabled={!!errors.email || isLoading}

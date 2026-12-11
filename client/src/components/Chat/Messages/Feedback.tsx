@@ -326,10 +326,10 @@ function Feedback({ isLast = false, handleFeedback, feedback: initialFeedback }:
             maxLength={500}
           />
           <div className="mt-4 flex items-end justify-end gap-2">
-            <Button variant="destructive" onClick={handleDialogClear}>
+            <Button data-novus-id="chat-delete-feedback-comment" variant="destructive" onClick={handleDialogClear}>
               {localize('com_ui_delete')}
             </Button>
-            <Button variant="submit" onClick={handleDialogSave} disabled={!feedback?.text?.trim()}>
+            <Button data-novus-id="chat-save-feedback-comment" variant="submit" onClick={handleDialogSave} disabled={!feedback?.text?.trim()}>
               {localize('com_ui_save')}
             </Button>
           </div>

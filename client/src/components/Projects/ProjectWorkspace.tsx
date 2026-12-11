@@ -270,7 +270,7 @@ export default function ProjectWorkspace() {
             }
           />
         </div>
-        <Button
+        <Button data-novus-id="project-workspace-edit-project-instructions"
           ref={instructionsButtonRef}
           type="button"
           variant="ghost"

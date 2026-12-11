@@ -66,7 +66,7 @@ const SkillContentEditor: React.FC<SkillContentEditorProps> = ({
           <TooltipAnchor
             description={isEditing ? localize('com_ui_save') : localize('com_ui_edit')}
             render={
-              <Button
+              <Button data-novus-id="global-toggle-skill-content-editing"
                 type="button"
                 size="icon"
                 variant="ghost"

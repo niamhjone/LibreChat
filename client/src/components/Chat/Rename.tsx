@@ -102,7 +102,7 @@ function RenameContent({
               {localize('com_ui_cancel')}
             </Button>
           </OGDialogClose>
-          <Button type="submit" variant="submit" disabled={updateMutation.isLoading}>
+          <Button data-novus-id="chat-save-chat-title" type="submit" variant="submit" disabled={updateMutation.isLoading}>
             {updateMutation.isLoading ? <Spinner /> : localize('com_ui_save')}
           </Button>
         </div>

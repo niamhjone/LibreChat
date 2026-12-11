@@ -395,7 +395,7 @@ export function ShareHeader({
                 variant="outline"
                 className="border-border-medium text-text-primary gap-2 rounded-full px-4 py-2 text-sm"
               >
-                <a href={langfuseSessionUrl} target="_blank" rel="noopener noreferrer">
+                <a data-novus-id="shared-conversation-open-langfuse-session" href={langfuseSessionUrl} target="_blank" rel="noopener noreferrer">
                   <span>{langfuseSessionLabel}</span>
                   <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
                 </a>

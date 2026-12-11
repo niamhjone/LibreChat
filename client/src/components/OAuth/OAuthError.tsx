@@ -60,7 +60,7 @@ export default function OAuthError() {
           {localize('com_ui_oauth_error_title') || 'Authentication Failed'}
         </h1>
         <p className="mb-6 text-sm text-text-secondary">{getErrorMessage(error)}</p>
-        <Button
+        <Button data-novus-id="oauth-error-close-sign-in-error-window"
           variant="default"
           onClick={() => window.close()}
           aria-label={localize('com_ui_close_window')}

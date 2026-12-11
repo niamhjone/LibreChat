@@ -122,7 +122,7 @@ const ArtifactRow = forwardRef<HTMLButtonElement, ArtifactRowProps>(function Art
         </span>
       </Button>
       {onDownload != null && (
-        <Button
+        <Button data-novus-id="chat-download-artifact-from-message"
           type="button"
           variant="ghost"
           size="icon"

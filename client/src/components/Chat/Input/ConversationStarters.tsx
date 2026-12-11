@@ -76,7 +76,7 @@ const ConversationStarters = () => {
       {conversation_starters
         .slice(0, Constants.MAX_CONVO_STARTERS)
         .map((text: string, index: number) => (
-          <button
+          <button data-novus-id="chat-use-a-conversation-starter"
             key={index}
             onClick={() => sendConversationStarter(text)}
             style={{ animationDelay: `${index * 75}ms`, animationFillMode: 'backwards' }}

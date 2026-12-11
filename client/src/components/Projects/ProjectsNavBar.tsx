@@ -27,7 +27,7 @@ export default function ProjectsNavBar({ onCreate, search, onSearchChange }: Pro
           containerClassName="order-last w-full min-w-0 md:order-none md:w-auto md:max-w-md md:flex-1"
         />
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <Button
+          <Button data-novus-id="projects-new-project-from-projects-page"
             type="button"
             variant="default"
             size="sm"

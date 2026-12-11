@@ -88,7 +88,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ value, onSearch, className = '' }
       </div>
       {/* Show clear button only when search has value - Google style */}
       {searchTerm && (
-        <Button
+        <Button data-novus-id="agent-marketplace-clear-agent-search"
           variant="ghost"
           size="icon-sm"
           type="button"

@@ -56,7 +56,7 @@ const PromptEditor: React.FC<Props> = ({ name, isEditing, setIsEditing }) => {
           <TooltipAnchor
             description={isEditing ? localize('com_ui_save') : localize('com_ui_edit')}
             render={
-              <Button
+              <Button data-novus-id="prompt-detail-toggle-prompt-text-editing"
                 type="button"
                 size="icon"
                 variant="ghost"

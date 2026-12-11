@@ -310,7 +310,7 @@ const EditMessage = ({
             >
               {localize('com_ui_cancel')}
             </Button>
-            <Button
+            <Button data-novus-id="chat-save-message-edit"
               ref={saveButtonRef}
               size="sm"
               variant="outline"

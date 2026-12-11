@@ -134,7 +134,7 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({
         }
       >
         {categories.map((category, index) => (
-          <button
+          <button data-novus-id="agent-marketplace-filter-agents-by-category"
             key={category.value}
             id={`category-tab-${category.value}`}
             onClick={() => onChange(category.value)}

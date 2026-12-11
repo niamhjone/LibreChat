@@ -121,7 +121,7 @@ export default function ModelPanel({
   return (
     <div className="mb-1 flex w-full flex-col gap-3 text-sm">
       <header className="grid grid-cols-[auto_1fr_auto] items-center gap-2 pt-1">
-        <Button
+        <Button data-novus-id="global-go-back-from-model-settings"
           variant="outline"
           size="icon"
           onClick={() => setActivePanel(Panel.builder)}
@@ -307,7 +307,7 @@ export default function ModelPanel({
         </div>
       )}
       {/* Reset Parameters Button */}
-      <Button
+      <Button data-novus-id="global-reset-agent-model-parameters"
         variant="outline"
         onClick={handleResetParameters}
         className="text-text-secondary hover:bg-surface-secondary hover:text-text-primary mt-2 h-9 w-full rounded-xl px-4 font-medium"

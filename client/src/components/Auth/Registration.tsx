@@ -233,7 +233,7 @@ const Registration: React.FC = () => {
             )}
 
             <div className="mt-6">
-              <Button
+              <Button data-novus-id="sign-up-submit-registration"
                 disabled={
                   Object.keys(errors).length > 0 ||
                   isSubmitting ||

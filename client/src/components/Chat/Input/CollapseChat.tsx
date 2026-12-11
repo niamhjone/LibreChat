@@ -27,7 +27,7 @@ const CollapseChat = ({
       <TooltipAnchor
         description={description}
         render={
-          <button
+          <button data-novus-id="chat-collapse-composer"
             aria-label={description}
             onClick={(event) => {
               event.preventDefault();

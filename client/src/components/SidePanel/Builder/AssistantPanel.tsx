@@ -280,7 +280,7 @@ export default function AssistantPanel({
           />
           {/* Select Button */}
           {assistant_id && (
-            <button
+            <button data-novus-id="global-use-assistant-in-chat"
               className="btn bg-surface-submit text-text-on-status hover:bg-surface-submit-hover focus-visible:ring-text-primary focus-visible:ring-offset-surface-primary mx-2 mt-1 h-[2.5rem] rounded px-4 py-2 font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
               type="button"
               disabled={!assistant_id}
@@ -464,7 +464,7 @@ export default function AssistantPanel({
                 })}
               <div className="flex space-x-2">
                 {toolsEnabled === true && (
-                  <button
+                  <button data-novus-id="global-add-assistant-tools"
                     type="button"
                     onClick={() => setShowToolDialog(true)}
                     className="btn btn-neutral border-border-light relative h-8 w-full rounded-lg font-medium"
@@ -475,7 +475,7 @@ export default function AssistantPanel({
                   </button>
                 )}
                 {actionsEnabled === true && (
-                  <button
+                  <button data-novus-id="global-add-assistant-actions"
                     type="button"
                     disabled={!assistant_id}
                     onClick={() => {
@@ -507,7 +507,7 @@ export default function AssistantPanel({
               endpoint={endpoint}
             />
             {/* Submit Button */}
-            <button
+            <button data-novus-id="global-save-assistant"
               className="btn bg-surface-submit text-text-on-status hover:bg-surface-submit-hover focus-visible:ring-text-primary focus-visible:ring-offset-surface-primary flex w-full items-center justify-center px-4 py-2 font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
               type="submit"
             >
