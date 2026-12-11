@@ -1,6 +1,15 @@
 require('../config/credentials');
 
 const telemetry = require('./telemetry');
+// FORK: Pendo Agent Analytics. Runs after ./telemetry registers the OpenTelemetry provider, so the
+// SDK attaches to it instead of claiming the global one, and before any agent module loads.
+const pendo = require('pendo-server-sdk');
+pendo.init({
+  apiKey: '6c0bfd1c-256c-438d-b758-2590469fe4c4',
+  agentId: 'vI_ETMhm8roHSKpDhqtTElwSdik',
+  endpoint: 'https://app.pendo.io',
+  autoPatch: true,
+});
 const fs = require('fs');
 const path = require('path');
 require('module-alias')({ base: path.resolve(__dirname, '..') });
@@ -541,6 +550,8 @@ const startServer = async () => {
     requestTimeout: server.requestTimeout,
   });
 
+  // FORK: flush Pendo Agent Analytics on SIGTERM and SIGINT, before the telemetry exporters close.
+  registerShutdownTask('pendo agent analytics', () => pendo.shutdown(), { priority: -50 });
   setupGracefulShutdown(server);
 };
 

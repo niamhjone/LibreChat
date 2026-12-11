@@ -1,5 +1,6 @@
 const { v4 } = require('uuid');
 const { sleep } = require('@librechat/agents');
+const { closeTurn } = require('pendo-server-sdk');
 const { logger } = require('@librechat/data-schemas');
 const {
   sendEvent,
@@ -628,6 +629,10 @@ const chatV2 = async (req, res) => {
     await handleError(error);
   } finally {
     await balanceReservations.release();
+    // FORK: end the Pendo Agent Analytics turn when the request named its conversation.
+    if (convoId) {
+      closeTurn(convoId);
+    }
   }
 };
 
