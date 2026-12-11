@@ -4,6 +4,7 @@ import { logger, hashToken, getRandomValues, isValidObjectIdString } from '@libr
 import type { EmailChangeErrorCode, TCustomConfig } from 'librechat-data-provider';
 import { isEmailDomainAllowed } from './domain';
 import { isEnabled } from '../utils/common';
+import { trackPendoEvent } from '../pendo';
 
 export type { EmailChangeErrorCode } from 'librechat-data-provider';
 
@@ -537,6 +538,17 @@ export function createEmailChangeService(deps: EmailChangeDeps): {
       );
       return result(500, 'Failed to send verification email', 'email_delivery_failed');
     }
+
+    trackPendoEvent({
+      event: 'Email change verification sent',
+      visitorId: userId,
+      accountId: user.tenantId,
+      properties: {
+        link_lifetime_seconds: settings.tokenTTLSeconds,
+        replaces_pending_request: previousToken != null,
+        user_role: user.role,
+      },
+    });
 
     const replacement = {
       userId,

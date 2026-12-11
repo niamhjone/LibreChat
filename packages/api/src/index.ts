@@ -14,6 +14,8 @@ export * from './code';
 export * from './pulls';
 /* Auth */
 export * from './auth';
+/* Pendo */
+export * from './pendo';
 /* API Keys */
 export * from './apiKeys';
 /* MCP */
