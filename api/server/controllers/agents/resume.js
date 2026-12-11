@@ -1,5 +1,6 @@
 const { randomUUID } = require('crypto');
 const { isDeepStrictEqual } = require('util');
+const { setContext } = require('pendo-server-sdk');
 const { logger } = require('@librechat/data-schemas');
 const {
   Constants,
@@ -1987,25 +1988,35 @@ const ResumeAgentController = async (req, res, next, initializeClient, addTitle)
         GenerationJobManager.setContentParts(streamId, client.contentParts, job.createdAt);
       }
 
+      // FORK: run the resumed turn in its own Pendo Agent Analytics context with this agent's id.
       const resumeClient = () =>
-        client.resumeCompletion({
-          resumeValue: mapped.resumeValue,
-          reviewedToolApprovals: {
-            bindings: pendingAction.toolApprovalBindings,
-            decisions: req.body.decisions ?? [],
+        setContext(
+          {
+            agentId: 'Pj-R8ATjf0yKqa2JCi-p4CR4E4c',
+            visitorId: req.user?.id, // TODO: map to the visitor id your Pendo web snippet uses
+            accountId: req.user?.tenantId, // TODO: map to the Pendo account id
+            conversationId: streamId,
           },
-          seedContent,
-          runSteps: resumeState?.runSteps ?? [],
-          storedMessages,
-          abortController: job.abortController,
-          // Carry the user's MCP auth so approved MCP tools run with their credentials.
-          userMCPAuthMap: result.userMCPAuthMap,
-          // Replay deferred tools discovered before the pause (captured at pause). The rebuilt
-          // graph passes `messages: []`, so without these the model would lose their schemas.
-          discoveredToolNames: job.metadata?.discoveredTools,
-          activityPhaseSnapshot: job.metadata?.activityPhaseSnapshot,
-          compactionSemanticIndex: job.metadata?.compactionSemanticIndex,
-        });
+          async () =>
+            await client.resumeCompletion({
+              resumeValue: mapped.resumeValue,
+              reviewedToolApprovals: {
+                bindings: pendingAction.toolApprovalBindings,
+                decisions: req.body.decisions ?? [],
+              },
+              seedContent,
+              runSteps: resumeState?.runSteps ?? [],
+              storedMessages,
+              abortController: job.abortController,
+              // Carry the user's MCP auth so approved MCP tools run with their credentials.
+              userMCPAuthMap: result.userMCPAuthMap,
+              // Replay deferred tools discovered before the pause (captured at pause). The rebuilt
+              // graph passes `messages: []`, so without these the model would lose their schemas.
+              discoveredToolNames: job.metadata?.discoveredTools,
+              activityPhaseSnapshot: job.metadata?.activityPhaseSnapshot,
+              compactionSemanticIndex: job.metadata?.compactionSemanticIndex,
+            }),
+        );
       if (
         !(await GenerationJobManager.beginProviderExecution(
           streamId,
