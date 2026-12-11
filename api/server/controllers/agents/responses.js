@@ -1,5 +1,6 @@
 const { nanoid } = require('nanoid');
 const { v4: uuidv4 } = require('uuid');
+const { setContext } = require('pendo-server-sdk');
 const { logger } = require('@librechat/data-schemas');
 const { Callback, formatAgentMessages } = require('@librechat/agents');
 const {
@@ -1384,13 +1385,28 @@ const executeResponse = async (envelope, { req, res }) => {
           version: 'v2',
         };
 
-        await run.processStream({ messages: formattedMessages }, config, {
-          callbacks: {
-            [Callback.TOOL_ERROR]: (graph, error, toolId) => {
-              logger.error(`[Responses API] Tool Error "${toolId}"`, getSafeErrorMetadata(error));
-            },
+        // FORK: Pendo Agent Analytics. Runs the turn in its own context with this agent's id.
+        await setContext(
+          {
+            agentId: '9R9dNXNDYfA3GmQNVjLLM0bwvAY',
+            visitorId: req.user?.id, // TODO: map to the visitor id your Pendo web snippet uses
+            accountId: req.user?.tenantId, // TODO: map to the Pendo account id
+            // TODO: `previous_response_id` changes every turn and a first turn has none. Map a
+            // stable conversation id here if clients send one.
+            conversationId: request.previous_response_id,
           },
-        });
+          async () =>
+            await run.processStream({ messages: formattedMessages }, config, {
+              callbacks: {
+                [Callback.TOOL_ERROR]: (graph, error, toolId) => {
+                  logger.error(
+                    `[Responses API] Tool Error "${toolId}"`,
+                    getSafeErrorMetadata(error),
+                  );
+                },
+              },
+            }),
+        );
 
         // Record token usage against balance
         const balanceConfig = getBalanceConfig(appConfig);
@@ -1622,13 +1638,28 @@ const executeResponse = async (envelope, { req, res }) => {
           version: 'v2',
         };
 
-        await run.processStream({ messages: formattedMessages }, config, {
-          callbacks: {
-            [Callback.TOOL_ERROR]: (graph, error, toolId) => {
-              logger.error(`[Responses API] Tool Error "${toolId}"`, getSafeErrorMetadata(error));
-            },
+        // FORK: Pendo Agent Analytics. Runs the turn in its own context with this agent's id.
+        await setContext(
+          {
+            agentId: '9R9dNXNDYfA3GmQNVjLLM0bwvAY',
+            visitorId: req.user?.id, // TODO: map to the visitor id your Pendo web snippet uses
+            accountId: req.user?.tenantId, // TODO: map to the Pendo account id
+            // TODO: `previous_response_id` changes every turn and a first turn has none. Map a
+            // stable conversation id here if clients send one.
+            conversationId: request.previous_response_id,
           },
-        });
+          async () =>
+            await run.processStream({ messages: formattedMessages }, config, {
+              callbacks: {
+                [Callback.TOOL_ERROR]: (graph, error, toolId) => {
+                  logger.error(
+                    `[Responses API] Tool Error "${toolId}"`,
+                    getSafeErrorMetadata(error),
+                  );
+                },
+              },
+            }),
+        );
 
         // Record token usage against balance
         const balanceConfig = getBalanceConfig(appConfig);
