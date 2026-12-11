@@ -57,7 +57,7 @@ export default function AgentContact({
       )}
       <span className="min-w-0 truncate">
         {contact?.email ? (
-          <a
+          <a data-novus-id="agent-marketplace-email-agent-support-contact"
             href={`mailto:${contact.email}`}
             className="text-text-primary focus-visible:ring-text-primary block max-w-full truncate rounded-sm py-1 hover:underline focus-visible:ring-2 focus-visible:outline-hidden focus-visible:ring-inset"
           >

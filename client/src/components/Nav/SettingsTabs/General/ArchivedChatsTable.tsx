@@ -220,7 +220,7 @@ export default function ArchivedChatsTable() {
               <TooltipAnchor
                 description={localize('com_ui_unarchive_conversation')}
                 render={
-                  <Button
+                  <Button data-novus-id="global-unarchive-chat"
                     variant="row-action"
                     size="icon-sm"
                     onClick={() =>
@@ -239,7 +239,7 @@ export default function ArchivedChatsTable() {
               <TooltipAnchor
                 description={localize('com_ui_delete_conversation_tooltip')}
                 render={
-                  <Button
+                  <Button data-novus-id="global-delete-archived-chat"
                     variant="row-action"
                     size="icon-sm"
                     onClick={() => {
@@ -300,14 +300,14 @@ export default function ArchivedChatsTable() {
             </OGDialogTitle>
           </OGDialogHeader>
           <div className="flex justify-end gap-4 pt-4">
-            <Button
+            <Button data-novus-id="global-cancel-archived-chat-deletion"
               aria-label={localize('com_ui_cancel')}
               variant="outline"
               onClick={() => setIsDeleteOpen(false)}
             >
               {localize('com_ui_cancel')}
             </Button>
-            <Button
+            <Button data-novus-id="global-confirm-archived-chat-deletion"
               variant="destructive"
               onClick={() =>
                 deleteMutation.mutate({

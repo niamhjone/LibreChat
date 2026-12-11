@@ -298,7 +298,7 @@ function ConvoOptions({
   if (isShiftHeld && isActiveConvo && !isPopoverActive && !showDeleteDialog) {
     return (
       <div className="flex items-center gap-0.5">
-        <button
+        <button data-novus-id="global-quick-archive-chat"
           aria-label={localize(isArchived ? 'com_ui_unarchive' : 'com_ui_archive')}
           className={buttonClassName}
           onClick={handleArchiveClick}
@@ -306,7 +306,7 @@ function ConvoOptions({
         >
           {renderArchiveIcon(isArchiveLoading, isArchived, 'icon-md text-text-secondary')}
         </button>
-        <button
+        <button data-novus-id="global-quick-delete-chat"
           aria-label={localize('com_ui_delete')}
           className={buttonClassName}
           onClick={handleInstantDelete}

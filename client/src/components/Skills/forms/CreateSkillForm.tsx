@@ -271,10 +271,10 @@ export default function CreateSkillForm({
           )}
 
           <div className="mt-4 flex items-center justify-end gap-2">
-            <Button type="button" variant="outline" onClick={handleCancel}>
+            <Button data-novus-id="new-skill-cancel-new-skill" type="button" variant="outline" onClick={handleCancel}>
               {localize('com_ui_cancel')}
             </Button>
-            <Button
+            <Button data-novus-id="new-skill-create-skill"
               aria-label={localize('com_ui_skill_create_title')}
               type="submit"
               disabled={createDisabled}

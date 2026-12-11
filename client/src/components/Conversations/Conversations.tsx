@@ -152,7 +152,7 @@ const ChatsHeader: FC<ChatsHeaderProps> = memo(({ isExpanded, onToggle, trailing
         highlight && 'bg-surface-nav-selected rounded-lg',
       )}
     >
-      <button
+      <button data-novus-id="global-toggle-chats-section"
         onClick={onToggle}
         className={cn(buttonVariants({ variant: 'section-header' }), 'group min-w-0 flex-1')}
         type="button"

@@ -273,7 +273,7 @@ export default function SharedLinkButton({
     <>
       <div className="flex w-full flex-wrap items-center gap-2">
         {!shareId && (
-          <Button
+          <Button data-novus-id="chat-create-shared-link"
             type="button"
             disabled={isCreateLoading || isPublishing}
             variant="submit"
@@ -415,7 +415,7 @@ export default function SharedLinkButton({
               <OGDialogClose asChild>
                 <Button variant="outline">{localize('com_ui_cancel')}</Button>
               </OGDialogClose>
-              <Button
+              <Button data-novus-id="chat-confirm-shared-link-refresh"
                 type="button"
                 variant="submit"
                 onClick={updateSharedLink}
@@ -456,7 +456,7 @@ export default function SharedLinkButton({
               <OGDialogClose asChild>
                 <Button variant="outline">{localize('com_ui_cancel')}</Button>
               </OGDialogClose>
-              <Button
+              <Button data-novus-id="chat-confirm-shared-link-deletion"
                 variant="destructive"
                 onClick={handleDelete}
                 disabled={deleteMutation.isLoading}

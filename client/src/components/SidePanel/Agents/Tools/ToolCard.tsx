@@ -121,7 +121,7 @@ function ToolCardImpl({
           : 'border-border-light hover:border-border-medium hover:bg-surface-tertiary bg-transparent hover:shadow-xs',
       )}
     >
-      <button
+      <button data-novus-id="global-toggle-tool-in-catalog"
         type="button"
         onClick={() => onToggle(item)}
         aria-pressed={selected}
@@ -211,7 +211,7 @@ function ToolCardImpl({
       {(canFavorite || canConfigure || showInfoOnly) && (
         <div className="absolute right-2 bottom-2 flex items-center gap-1">
           {(canConfigure || showInfoOnly) && (
-            <button
+            <button data-novus-id="global-configure-tool-in-catalog"
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -231,7 +231,7 @@ function ToolCardImpl({
             </button>
           )}
           {canFavorite && (
-            <button
+            <button data-novus-id="global-favorite-tool-in-catalog"
               type="button"
               onClick={(e) => {
                 e.stopPropagation();

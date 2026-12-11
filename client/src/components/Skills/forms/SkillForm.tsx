@@ -342,7 +342,7 @@ export default function SkillForm({ skillId }: SkillFormProps) {
 
           {!readOnly && (
             <div className="mt-4 flex items-center justify-end gap-2">
-              <Button
+              <Button data-novus-id="edit-skill-reset-skill-changes"
                 type="button"
                 variant="outline"
                 onClick={() => reset(values)}
@@ -351,7 +351,7 @@ export default function SkillForm({ skillId }: SkillFormProps) {
               >
                 {localize('com_ui_reset')}
               </Button>
-              <Button
+              <Button data-novus-id="edit-skill-save-skill"
                 type="submit"
                 disabled={saveDisabled}
                 aria-disabled={saveDisabled || undefined}

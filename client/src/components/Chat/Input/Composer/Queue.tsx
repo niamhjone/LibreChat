@@ -656,7 +656,7 @@ function QueueRow({
         )}
         {!revealed && (
           <>
-            <Button
+            <Button data-novus-id="chat-send-queued-message-now"
               variant="outline"
               size="xs"
               shape="theme"

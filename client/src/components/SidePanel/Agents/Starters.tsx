@@ -63,7 +63,7 @@ function StartersField({
           side="top"
           description={addLabel}
           render={
-            <Button
+            <Button data-novus-id="global-add-agent-conversation-starter"
               type="button"
               variant="ghost"
               size="icon-sm"
@@ -80,7 +80,7 @@ function StartersField({
         const deleteLabel = `${localize('com_ui_delete')}: ${starter}`;
         return (
           <div key={index} className="flex items-center gap-1">
-            <Input
+            <Input data-novus-id="global-edit-agent-conversation-starter"
               value={starter}
               className="h-9 flex-1"
               type="text"
@@ -95,7 +95,7 @@ function StartersField({
               side="top"
               description={localize('com_ui_delete')}
               render={
-                <Button
+                <Button data-novus-id="global-remove-agent-conversation-starter"
                   type="button"
                   variant="ghost"
                   size="icon-sm"

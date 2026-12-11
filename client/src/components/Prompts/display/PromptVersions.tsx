@@ -102,7 +102,7 @@ const VersionCard = ({
       </div>
 
       {/* Card content */}
-      <button
+      <button data-novus-id="prompt-detail-select-prompt-version"
         type="button"
         className={cn(
           'group mb-2 ml-2 flex flex-1 flex-col rounded-lg border p-3 text-left',

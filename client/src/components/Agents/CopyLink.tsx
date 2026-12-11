@@ -78,7 +78,7 @@ export default function CopyLink({ url, disabled = false }: CopyLinkProps) {
 
   return (
     <>
-      <Button
+      <Button data-novus-id="agent-marketplace-copy-agent-link"
         variant="outline"
         size="dense"
         className="min-w-0"

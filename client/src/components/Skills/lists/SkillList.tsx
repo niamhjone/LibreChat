@@ -30,7 +30,7 @@ export default function SkillList({
     <div className="flex flex-col gap-px">
       {/* Section header */}
       <div className="flex items-center justify-between px-2 pb-2">
-        <button
+        <button data-novus-id="global-toggle-skills-list-section"
           type="button"
           onClick={() => onSectionOpenChange(!sectionOpen)}
           className="flex cursor-pointer items-center gap-1.5"

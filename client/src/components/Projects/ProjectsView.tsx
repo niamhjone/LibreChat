@@ -294,7 +294,7 @@ export default function ProjectsView() {
                   <p className="text-text-secondary mt-1 max-w-sm text-sm text-pretty">
                     {localize('com_ui_add_first_project')}
                   </p>
-                  <Button
+                  <Button data-novus-id="projects-create-first-project"
                     type="button"
                     variant="default"
                     size="sm"

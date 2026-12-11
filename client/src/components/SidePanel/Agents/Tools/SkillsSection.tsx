@@ -273,7 +273,7 @@ export default function SkillsSection({ items, onInfo, onRemove, onAdd }: Props)
         </span>
         <div className="flex shrink-0 items-center gap-1.5">
           {showAddInHeader && (
-            <button
+            <button data-novus-id="global-add-skills-to-agent"
               type="button"
               onClick={onAdd}
               aria-label={localize('com_ui_skills_add_row')}
@@ -410,7 +410,7 @@ export default function SkillsSection({ items, onInfo, onRemove, onAdd }: Props)
             {/** Same dashed card `dev` and `main` use for "No skills yet". Only
              *   the empty state: once rows exist, Add lives in the header. */}
             {items.length === 0 && (
-              <button
+              <button data-novus-id="global-add-skills-to-agent"
                 type="button"
                 onClick={onAdd}
                 className="border-border-medium text-text-secondary hover:border-border-heavy hover:bg-surface-secondary hover:text-text-primary focus-visible:ring-ring-primary flex w-full flex-col items-center gap-1 rounded-xl border border-dashed px-2 py-4 transition-colors focus:outline-hidden focus-visible:ring-2"

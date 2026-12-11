@@ -71,7 +71,7 @@ const VersionsPanel = React.memo(
       <div className="flex h-full w-full flex-col overflow-hidden">
         {canEdit && (
           <div className="shrink-0 px-4 py-2">
-            <Button
+            <Button data-novus-id="prompt-detail-make-prompt-version-production"
               variant="submit"
               size="sm"
               aria-label={localize('com_ui_make_production')}
@@ -517,7 +517,7 @@ const PromptForm = ({ promptId: promptIdProp }: { promptId?: string }) => {
                           }}
                         />
                         {editorMode === PromptsEditorMode.ADVANCED && (
-                          <Button
+                          <Button data-novus-id="prompt-detail-open-prompt-versions-panel"
                             ref={sidePanelTriggerRef}
                             type="button"
                             variant="outline"

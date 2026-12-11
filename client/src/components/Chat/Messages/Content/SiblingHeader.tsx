@@ -133,7 +133,7 @@ export default function SiblingHeader({
         <span className="text-text-primary truncate text-sm font-medium">{displayName}</span>
         <MessageTimestamp value={createdAt} />
       </div>
-      <button
+      <button data-novus-id="chat-branch-from-parallel-response"
         type="button"
         onClick={handleBranch}
         disabled={!messageId || !agentId || isSubmitting || branchMessage.isLoading}

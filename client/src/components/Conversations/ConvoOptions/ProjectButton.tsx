@@ -135,7 +135,7 @@ function ProjectConversationDialog({
           className="border-border-light bg-surface-tertiary text-text-primary hover:bg-surface-hover h-10 w-full justify-start gap-2 rounded-xl border px-3 text-sm"
         />
         {hasNextPage ? (
-          <Button
+          <Button data-novus-id="global-load-more-projects-in-picker"
             type="button"
             variant="link"
             className="h-auto justify-start px-0 text-sm"
@@ -152,7 +152,7 @@ function ProjectConversationDialog({
             {localize('com_ui_cancel')}
           </Button>
         </OGDialogClose>
-        <Button type="button" variant="submit" onClick={saveProject} disabled={!canSave}>
+        <Button data-novus-id="global-save-chat-project" type="button" variant="submit" onClick={saveProject} disabled={!canSave}>
           {assignConversation.isLoading ? <Spinner /> : localize('com_ui_save')}
         </Button>
       </div>

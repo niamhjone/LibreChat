@@ -51,7 +51,7 @@ export const BackupPhase: React.FC<BackupPhaseProps> = ({
         ))}
       </div>
       <div className="flex gap-4">
-        <Button
+        <Button data-novus-id="global-download-backup-codes"
           variant="outline"
           onClick={onDownload}
           className="flex-1 gap-2"
@@ -60,7 +60,7 @@ export const BackupPhase: React.FC<BackupPhaseProps> = ({
           <Download className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">{localize('com_ui_download_backup')}</span>
         </Button>
-        <Button onClick={onNext} disabled={!downloaded || isCompleting} className="flex-1">
+        <Button data-novus-id="global-finish-two-factor-setup" onClick={onNext} disabled={!downloaded || isCompleting} className="flex-1">
           {isCompleting ? localize('com_ui_loading') : localize('com_ui_complete_setup')}
         </Button>
       </div>

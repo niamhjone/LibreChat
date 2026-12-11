@@ -57,7 +57,7 @@ export const VerifyPhase: React.FC<VerifyPhaseProps> = ({
           </InputOTPGroup>
         </InputOTP>
       </div>
-      <Button onClick={onNext} disabled={isVerifying || token.length !== 6} className="w-full">
+      <Button data-novus-id="global-verify-setup-code" onClick={onNext} disabled={isVerifying || token.length !== 6} className="w-full">
         {localize('com_ui_verify')}
       </Button>
     </motion.div>

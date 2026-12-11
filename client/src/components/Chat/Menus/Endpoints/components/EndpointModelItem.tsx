@@ -113,7 +113,7 @@ function EndpointModelItemComponent({
         <span className="truncate">{modelName}</span>
         {isGlobal && <EarthIcon className="text-surface-submit ml-1 size-4" />}
       </div>
-      <button
+      <button data-novus-id="chat-favorite-a-model-from-selector"
         type="button"
         tabIndex={isActive ? 0 : -1}
         onClick={handleFavoriteClick}

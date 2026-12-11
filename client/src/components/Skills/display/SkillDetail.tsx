@@ -86,7 +86,7 @@ export default function SkillDetail({ skill, onEdit, onDelete }: SkillDetailProp
               description={localize('com_ui_edit')}
               side="bottom"
               render={
-                <Button
+                <Button data-novus-id="skill-detail-edit-skill-from-detail"
                   variant="outline"
                   size="icon"
                   className="size-9 border-border-medium"

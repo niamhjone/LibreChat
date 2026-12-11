@@ -311,7 +311,7 @@ function SkillListItem({
           !isActive && 'hover:bg-surface-nav-hover',
         )}
       >
-        <button
+        <button data-novus-id="global-open-a-skill"
           type="button"
           onClick={handleSkillClick}
           className="focus-visible:ring-text-primary flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg py-1.5 pl-3 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
@@ -335,7 +335,7 @@ function SkillListItem({
         </button>
 
         {hasFiles && (
-          <button
+          <button data-novus-id="global-expand-skill-files"
             type="button"
             onClick={handleChevronClick}
             className="text-text-secondary hover:text-text-primary focus-visible:ring-text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-inset"

@@ -49,7 +49,7 @@ export const QRPhase: React.FC<QRPhaseProps> = ({ secret, otpauthUrl, onNext }) 
           />
         </div>
       </div>
-      <Button onClick={onNext} className="w-full">
+      <Button data-novus-id="global-continue-after-scanning-qr-code" onClick={onNext} className="w-full">
         {localize('com_ui_continue')}
       </Button>
     </motion.div>

@@ -83,7 +83,7 @@ const LoginForm: React.FC<TLoginFormProps> = ({ onSubmit, startupConfig, error, 
       {showResendLink && (
         <div className="border-status-success-border bg-status-success-subtle text-text-secondary mt-2 rounded-md border px-3 py-2 text-sm">
           {localize('com_auth_email_verification_resend_prompt')}
-          <button
+          <button data-novus-id="sign-in-resend-verification-email-from-sign-in"
             type="button"
             className="text-link ml-2 hover:underline"
             onClick={handleResendEmail}

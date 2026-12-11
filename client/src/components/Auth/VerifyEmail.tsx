@@ -164,7 +164,7 @@ function RequestPasswordReset() {
         {verificationStatus && showResendLink && countdown === 0 && (
           <p className="text-text-secondary text-center text-lg">
             {localize('com_auth_email_verification_resend_prompt')}
-            <Button
+            <Button data-novus-id="verify-email-resend-verification-email"
               type="button"
               variant="link"
               className="text-link ml-2 inline h-auto p-0"

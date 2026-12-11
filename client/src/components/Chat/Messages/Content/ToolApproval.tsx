@@ -315,7 +315,7 @@ export default function ToolApproval({
           );
         })}
         {canAllowAlways && (
-          <Button
+          <Button data-novus-id="chat-toggle-always-allow-tool"
             size="sm"
             variant={allowAlways ? 'default' : 'outline'}
             disabled={locked}

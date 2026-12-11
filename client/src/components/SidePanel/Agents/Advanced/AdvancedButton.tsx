@@ -12,7 +12,7 @@ const AdvancedButton: React.FC<AdvancedButtonProps> = ({ setActivePanel }) => {
   const localize = useLocalize();
 
   return (
-    <Button
+    <Button data-novus-id="global-open-advanced-agent-settings"
       variant="subtle"
       shape="theme"
       onClick={() => setActivePanel(Panel.advanced)}

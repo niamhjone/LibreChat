@@ -140,7 +140,7 @@ export const ThinkingButton = memo(
 
     return (
       <div className="group/thinking relative flex w-full items-center">
-        <button
+        <button data-novus-id="chat-toggle-thinking-details"
           type="button"
           onClick={onClick}
           aria-expanded={isExpanded}

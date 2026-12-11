@@ -150,7 +150,7 @@ export default function VersionPanel() {
   return (
     <div className="h-full min-h-[40vh] scrollbar-gutter-stable overflow-auto pb-12 text-sm">
       <header className="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-2 pt-1 pb-2">
-        <Button
+        <Button data-novus-id="global-go-back-from-version-history"
           variant="subtle"
           size="icon"
           shape="theme"

@@ -881,7 +881,7 @@ function Palette({
                   index === activeIndex && 'bg-surface-hover',
                 )}
               >
-                <Button
+                <Button data-novus-id="chat-show-all-items-in-a-tools-section"
                   type="button"
                   variant="ghost"
                   size="xs"
@@ -924,7 +924,7 @@ function Palette({
               aria-selected={isActive}
               className="min-w-0 flex-1"
             >
-              <button
+              <button data-novus-id="chat-show-more-attach-options"
                 type="button"
                 tabIndex={-1}
                 className="flex h-full w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left"
@@ -1059,7 +1059,7 @@ function Palette({
                 className="bg-text-primary absolute inset-y-1 left-0 w-0.5 rounded-full"
               />
             )}
-            <button
+            <button data-novus-id="chat-toggle-a-tool-or-attach-option"
               type="button"
               tabIndex={-1}
               aria-pressed={isEntry ? checked : undefined}

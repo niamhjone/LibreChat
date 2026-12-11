@@ -115,7 +115,7 @@ export default function ProjectCreateDialog({
               <Label htmlFor={`${formId}-name`} className="text-text-primary text-sm font-medium">
                 {localize('com_ui_project_name')}
               </Label>
-              <Input
+              <Input data-novus-id="global-enter-new-project-name"
                 id={`${formId}-name`}
                 ref={inputRef}
                 value={name}

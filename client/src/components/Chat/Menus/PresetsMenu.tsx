@@ -136,14 +136,14 @@ const PresetsMenu: FC = () => {
               />
             </div>
             <div className="flex justify-end gap-4 pt-4">
-              <Button
+              <Button data-novus-id="chat-cancel-preset-deletion"
                 aria-label="cancel"
                 variant="outline"
                 onClick={() => handleDeleteDialogChange(false)}
               >
                 {localize('com_ui_cancel')}
               </Button>
-              <Button variant="destructive" onClick={confirmDeletePreset}>
+              <Button data-novus-id="chat-confirm-preset-deletion" variant="destructive" onClick={confirmDeletePreset}>
                 {localize('com_ui_delete')}
               </Button>
             </div>

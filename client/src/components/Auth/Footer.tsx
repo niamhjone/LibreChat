@@ -12,7 +12,7 @@ function Footer({ startupConfig }: { startupConfig: TStartupConfig | null | unde
   const { privacyPolicyUrl, termsOfServiceUrl } = policyUrls(startupConfig);
 
   const privacyPolicyRender = privacyPolicyUrl != null && (
-    <a
+    <a data-novus-id="global-open-privacy-policy-from-auth-footer"
       className="text-accent-primary hover:text-accent-primary-hover hover:decoration-accent-primary-hover focus:text-accent-primary-hover focus:decoration-accent-primary-hover text-sm underline decoration-transparent transition-all duration-200"
       href={privacyPolicyUrl}
       // Removed for WCAG compliance
@@ -24,7 +24,7 @@ function Footer({ startupConfig }: { startupConfig: TStartupConfig | null | unde
   );
 
   const termsOfServiceRender = termsOfServiceUrl != null && (
-    <a
+    <a data-novus-id="global-open-terms-of-service-from-auth-footer"
       className="text-accent-primary hover:text-accent-primary-hover hover:decoration-accent-primary-hover focus:text-accent-primary-hover focus:decoration-accent-primary-hover text-sm underline decoration-transparent transition-all duration-200"
       href={termsOfServiceUrl}
       // Removed for WCAG compliance

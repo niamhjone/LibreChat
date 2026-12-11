@@ -45,7 +45,7 @@ export default function SiblingSwitch({
       )}
       aria-label={localize('com_ui_sibling_navigation')}
     >
-      <Button
+      <Button data-novus-id="chat-show-previous-response-version"
         variant="ghost"
         className={buttonStyle}
         onClick={previous}
@@ -63,7 +63,7 @@ export default function SiblingSwitch({
       >
         {siblingIdx + 1} / {siblingCount}
       </span>
-      <Button
+      <Button data-novus-id="chat-show-next-response-version"
         variant="ghost"
         className={buttonStyle}
         onClick={next}
