@@ -12,6 +12,7 @@ import { AgentTriggerServiceUnavailableError } from '../agents/triggers/service'
 import { AgentTriggerDeliveryError } from '../agents/triggers/delivery';
 import { computeNextRunAt, cadenceIntervalMinutes } from './cadence';
 import { resolveScheduleProjectId } from './types';
+import { trackPendoEvent } from '../pendo';
 import { ScheduleMCPError } from './mcp';
 
 /** Consecutive balance skips (pre-fire or mid-generation) before auto-disable. */
@@ -761,6 +762,19 @@ export async function fireSchedule(
         bookkeepingError,
       );
     }
+    trackPendoEvent({
+      event: 'Scheduled run started',
+      visitorId: user.id,
+      accountId: user.tenantId,
+      properties: {
+        manual: options?.manual === true,
+        has_project: chatProjectId != null,
+        file_count: files.length,
+        dropped_file_count: droppedFileIds.length,
+        mcp_server_count: mcp.length,
+        user_role: user.role,
+      },
+    });
     return { fired: true, conversationId };
   });
 }

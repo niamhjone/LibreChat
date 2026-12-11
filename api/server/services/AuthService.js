@@ -26,6 +26,7 @@ const {
   createOpenIDSessionIdentity,
   resolveAppConfigForUser,
   commitPasswordReset,
+  trackPendoEvent,
 } = require('@librechat/api');
 const {
   findUser,
@@ -288,6 +289,13 @@ const sendVerificationEmail = async (user) => {
     expiresIn: 900,
   });
 
+  trackPendoEvent({
+    event: 'Verification email sent',
+    visitorId: user._id?.toString(),
+    accountId: getTenantId(),
+    properties: { resend: false },
+  });
+
   logger.info(`[sendVerificationEmail] Verification link issued. [Email: ${email}]`);
 };
 
@@ -547,6 +555,12 @@ const requestPasswordReset = async (req) => {
         year: new Date().getFullYear(),
       },
       template: 'requestPasswordReset.handlebars',
+    });
+    trackPendoEvent({
+      event: 'Password reset email sent',
+      visitorId: user._id.toString(),
+      accountId: user.tenantId,
+      properties: { user_role: user.role },
     });
     logger.info(
       `[requestPasswordReset] Link emailed. [Email: ${email}] [ID: ${user._id}] [IP: ${req.ip}]`,
@@ -999,6 +1013,13 @@ const resendVerificationEmail = async (req) => {
       token: hash,
       createdAt: Date.now(),
       expiresIn: 900,
+    });
+
+    trackPendoEvent({
+      event: 'Verification email sent',
+      visitorId: user._id.toString(),
+      accountId: getTenantId(),
+      properties: { resend: true },
     });
 
     logger.info(`[resendVerificationEmail] Verification link issued. [Email: ${user.email}]`);
